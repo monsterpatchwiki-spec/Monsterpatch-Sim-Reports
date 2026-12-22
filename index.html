@@ -263,16 +263,23 @@ let mxSort=-1,V=null,sortCol=0,sortDir=1,open=new Set();
 (function(){let g=null,grp;D.views.forEach((v,i)=>{if(v.group!==g){g=v.group;grp=document.createElement("optgroup");grp.label=g;$("view").appendChild(grp)}
  const o=document.createElement("option");o.value=i;o.textContent=v.label;grp.appendChild(o)})})();
 
+function pn(x){return Array.isArray(x)?x[0]:x}
+function flat(c){return Array.isArray(c)?c.map(pn).join(" "):(c??"")}
+function bd(m){return D.builds[m[5]||m[0]]||{}}
 function searchText(v,r){return r.map((c,i)=>{const t=v.cols[i][1];
- if(t==="mon")return c?c[0]:"";if(t==="members")return c.map(m=>m[0]+" "+m[2]+" "+((D.builds[m[5]||m[0]]||{}).moves||[]).join(" ")+" "+((D.builds[m[5]||m[0]]||{}).passives||[]).join(" ")).join(" ");
- if(Array.isArray(c))return c.join(" ");return c??""}).join(" ").toLowerCase()}
+ if(t==="mon")return c?c[0]:"";if(t==="members")return c.map(m=>m[0]+" "+m[2]+" "+(bd(m).moves||[]).join(" ")+" "+(bd(m).passives||[]).map(pn).join(" ")).join(" ");
+ return flat(c)}).join(" ").toLowerCase()}
+function nameText(v,r){return r.map((c,i)=>{const t=v.cols[i][1];
+ if(t==="mon")return c?c[0]:"";if(t==="members")return c.map(m=>m[0]).join(" | ");return ""}).join(" | ").toLowerCase()}
+const MONS=[...new Set(Object.keys(D.builds).map(k=>k.split("|")[0].toLowerCase()))];
+function isMonTerm(t){return MONS.some(n=>n.includes(t))}
 
 function setView(i){V=D.views[i];
  if(V.kind==="frame"){$("relBox").style.display="none";$("roleBox").style.display="none";$("note").textContent=V.note;$("count").textContent="";location.hash=i;render();return}
  if(V.kind==="tiers"){selMove=null;$("relBox").style.display="none";$("roleBox").style.display="none";$("note").textContent=V.note;location.hash=i;render();return}
  if(V.kind==="matrix"){mxSort=-1;$("relBox").style.display="none";$("roleBox").style.display="";
   $("role").innerHTML='<option value="">All roles</option>'+[...new Set(V.roles)].sort().map(r=>`<option>${esc(r)}</option>`).join("");
-  $("note").innerHTML=esc(V.note)+' <span class="legend">0%<i></i>100%</span>';location.hash=i;render();return}V._s=V._s||V.rows.map(r=>searchText(V,r));sortCol=V.sort[0];sortDir=V.sort[1];open.clear();
+  $("note").innerHTML=esc(V.note)+' <span class="legend">0%<i></i>100%</span>';location.hash=i;render();return}V._s=V._s||V.rows.map(r=>searchText(V,r));V._n=V._n||V.rows.map(r=>nameText(V,r));sortCol=V.sort[0];sortDir=V.sort[1];open.clear();
  const ri=V.cols.findIndex(c=>c[1]==="role");$("roleBox").style.display=ri<0?"none":"";
  if(ri>=0){const roles=[...new Set(V.rows.map(r=>r[ri]))].sort();$("role").innerHTML='<option value="">All roles</option>'+roles.map(r=>`<option>${esc(r)}</option>`).join("")}
  $("relBox").style.display=V.cols.some(c=>c[0]==="Reliable")?"":"none";
@@ -335,7 +342,7 @@ function render(){
  const li=V.cols.findIndex(c=>c[0]==="Reliable"),rel=li>=0&&$("rel").checked;
  let idx=V.rows.map((_,i)=>i).filter(i=>{const r=V.rows[i];
   if(role&&r[ri]!==role)return false;if(rel&&r[li]!=="yes")return false;
-  return terms.every(t=>V._s[i].includes(t))});
+  if(q&&isMonTerm(q))return V._n[i].includes(q);return terms.every(t=>isMonTerm(t)?V._n[i].includes(t):V._s[i].includes(t))});
  const t=V.cols[sortCol][1];
  idx.sort((a,b)=>{const x=key(t,V.rows[a][sortCol]),y=key(t,V.rows[b][sortCol]);return x<y?-sortDir:x>y?sortDir:a-b});
  $("count").innerHTML=`<b>${idx.length.toLocaleString()}</b> of ${V.rows.length.toLocaleString()} rows`;
