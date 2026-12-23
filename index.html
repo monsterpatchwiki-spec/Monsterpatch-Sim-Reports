@@ -228,7 +228,7 @@ const SPR=(k,z)=>`<span class="spr" style="width:${z}px;height:${z}px;background
 function monName(n){return n.endsWith(" (Sparkly)")?esc(n.slice(0,-10))+'<span class="sp">Sparkly</span>':esc(n)}
 function monDetail(m){const mt=(k,v,w)=>`<div class="meter"><span>${k}</span><div class="trk"><i style="width:${v}%"></i></div><span>${esc(w)}</span></div>`;const b=m.build;
  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
- return `<div class="mdet"><h3><span class="mhead">${SPR(m.img,48)}<span>${esc(m.n)}</span></span><small>Tier ${esc(V.tiers.find(t=>t[1].includes(m))[0])} · #${m.rank} of ${V.total}</small><span class="x" data-close="1">✕ close</span></h3>
+ return `<div class="mdet"><h3><span class="mhead">${SPR(m.img,64)}<span>${esc(m.n)}</span></span><small>Tier ${esc(V.tiers.find(t=>t[1].includes(m))[0])} · #${m.rank} of ${V.total}</small><span class="x" data-close="1">✕ close</span></h3>
  ${mt("How often picked",m.use,`on ${m.fc} of the 300 best teams (${pc(m.fs)}), ${m.tc.toLocaleString()} of the top ${m.nt.toLocaleString()} (${pc(m.ts)}) · ${ord(m.use)} percentile`)}${mt("How often it wins",m.wr,(m.fw!=null?`${pc(m.fw)} vs other top-300 teams`:"not on any top-300 team")+(m.tw!=null?`, ${pc(m.tw)} in round 1`:"")+` · ${ord(m.wr)} percentile`)}${mt("Role",m.vers,`${ord(m.vers)} percentile (${m.words.vers})`)}
  <div class="eff"><b>${esc(m.summ)}</b></div>
  ${m.good.length?`<div class="k good">Why it's good</div><ul>${li(m.good)}</ul>`:""}
@@ -242,7 +242,7 @@ function monDetail(m){const mt=(k,v,w)=>`<div class="meter"><span>${k}</span><di
 function renderMonTiers(){
  const q=$("q").value.trim().toLowerCase();let shown=0;
  const h=V.tiers.map(([t,ms])=>{const f=ms.filter(m=>!q||m.n.toLowerCase().includes(q));shown+=f.length;
-  return `<div class="tr"><div class="tlab t-${t}">${t}<small>${ms.length} MoNs</small></div><div class="tmv">${f.map(m=>`<span class="mc mcm${m.n===selMon?" sel":""}" data-mon="${esc(m.n)}" title="Click for details">${SPR(m.img,30)}${monName(m.n)}</span>`).join("")}</div></div>`+(f.some(m=>m.n===selMon)?monDetail(ms.find(m=>m.n===selMon)):"")}).join("");
+  return `<div class="tr"><div class="tlab t-${t}">${t}<small>${ms.length} MoNs</small></div><div class="tmv">${f.map(m=>`<span class="mc mcm${m.n===selMon?" sel":""}" data-mon="${esc(m.n)}" title="Click for details">${SPR(m.img,44)}${monName(m.n)}</span>`).join("")}</div></div>`+(f.some(m=>m.n===selMon)?monDetail(ms.find(m=>m.n===selMon)):"")}).join("");
  $("count").innerHTML=`<b>${shown}</b> of ${V.total} MoNs`;$("card").innerHTML=`<div class="tl">${h}</div>`}
 function render(){
  if(V.kind==="about"){$("count").textContent="";$("card").innerHTML=V.html;return}
