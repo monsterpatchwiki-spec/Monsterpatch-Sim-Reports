@@ -1,5 +1,6 @@
-# Monsterpatch sim report
+# Monsterpatch sim reports
 
-The 4v4 report from the Monsterpatch battle sim: MoN tier list, best singles, pairs, trios and teams, move tier lists, and house breakdowns, with and without legendaries.
+4v4 reports from the Monsterpatch battle sim: MoN tier list, best singles, pairs, trios and teams, move, passive and item tier lists, archetypes and house breakdowns.
 
-View it at https://monsterpatchwiki-spec.github.io/Monsterpatch-Sim-Reports/
+- Big run (game v0.830, Dec 27): https://monsterpatchwiki-spec.github.io/Monsterpatch-Sim-Reports/big-run-v0.830/
+- Noon sim (game v0.830, Dec 22): https://monsterpatchwiki-spec.github.io/Monsterpatch-Sim-Reports/
